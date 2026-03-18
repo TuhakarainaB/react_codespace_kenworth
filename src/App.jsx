@@ -1,28 +1,21 @@
 import './App.css';
+import {BrowserRouter as Router, Route, Routes, useParams} from 'react-router-dom';
+import NavMenu from './NavMenu';
+import ProductDetail from './ProductDetail';
+
+function ProductDetailWrapper() {
+  const {id} = useParams()
+  return <ProductDetail id={id} />
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
-    </div>
+   <Router>
+      <NavMenu />
+      <Routes>
+        <Route path="/product/:id" element={<ProductDetailWrapper />} />
+      </Routes>
+   </Router>
   );
 }
 
